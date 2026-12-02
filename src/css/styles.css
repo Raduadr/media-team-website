@@ -2315,6 +2315,218 @@ footer {
     color: #aaa5a2;
 }
 
+.cinevra-team {
+    margin-top: clamp(48px, 6vw, 78px);
+}
+
+.cinevra-team-instruction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    color: #aaa5a2;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.cinevra-team-instruction span {
+    width: 34px;
+    height: 1px;
+    background: rgba(var(--accent-color-rgb), 0.8);
+}
+
+.cinevra-team-instruction .desktop-hint,
+.cinevra-team-instruction .mobile-hint {
+    width: auto;
+    height: auto;
+    background: none;
+}
+
+.cinevra-team-instruction .mobile-hint {
+    display: none;
+}
+
+.team-spotlight {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 28px;
+    background: #080808;
+    isolation: isolate;
+}
+
+.team-spotlight::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 20px 12px rgba(255, 255, 255, 0.50);
+    pointer-events: none;
+}
+
+.team-spotlight svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.team-photo-dimmed {
+    filter: grayscale(0.82) brightness(0.46) contrast(1.12);
+}
+
+.team-photo-active {
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+.team-photo-active.is-active {
+    opacity: 1;
+}
+
+.team-hotspot {
+    position: absolute;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.team-hotspot:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -5px;
+}
+
+.team-member-label {
+    position: absolute;
+    top: 11%;
+    left: 50%;
+    min-width: max-content;
+    max-width: 180px;
+    padding: 8px 12px;
+    border: 1px solid rgba(var(--accent-color-rgb), 0.55);
+    border-radius: 999px;
+    background: rgba(8, 8, 8, 0.92);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: none;
+}
+
+.team-member-label strong,
+.team-member-label small {
+    display: block;
+}
+
+.team-member-label strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+}
+
+.team-member-label small {
+    color: #d4b4bc;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.team-hotspot.is-active .team-member-label,
+.team-hotspot:hover .team-member-label,
+.team-hotspot:focus-visible .team-member-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.team-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.team-selector button {
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: #101013;
+    color: #fff;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.team-selector button:hover,
+.team-selector button.is-active,
+.team-selector button:focus-visible {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    outline: none;
+}
+
+.team-dialog {
+    position: fixed;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+    width: min(520px, calc(100% - 32px));
+    margin: 0;
+    padding: 34px;
+    border: 1px solid rgba(var(--accent-color-rgb), 0.6);
+    border-radius: 18px;
+    background: rgba(13, 13, 15, 0.88);
+    color: #fff;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transform: translate(-50%, -50%);
+}
+
+.team-dialog[hidden] {
+    display: none;
+}
+
+.team-dialog-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    background: #171719;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.team-dialog-role {
+    color: #bda0a7;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.team-dialog h2 {
+    margin: 8px 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 8vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+}
+
+.team-dialog > p:last-child {
+    color: #bbb7b4;
+}
+
 @media (max-width: 768px) {
     .brand-switch-link img,
     .brand-switch-cinevra img,
@@ -2358,6 +2570,42 @@ footer {
     .team-profile {
         border-right: 0;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .about-us-main {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .team-spotlight {
+        border-radius: 18px;
+    }
+
+    .team-spotlight::after {
+        box-shadow: inset 0 0 14px 8px rgba(255, 255, 255, 0.48);
+    }
+
+    .team-member-label {
+        display: none;
+    }
+
+    .team-selector {
+        gap: 6px;
+    }
+
+    .team-selector button {
+        padding: 7px 10px;
+        font-size: 0.68rem;
+    }
+}
+
+@media (hover: none) {
+    .cinevra-team-instruction .desktop-hint {
+        display: none;
+    }
+
+    .cinevra-team-instruction .mobile-hint {
+        display: inline;
     }
 }
 

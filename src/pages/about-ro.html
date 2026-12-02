@@ -29,12 +29,68 @@
             <h1>Transformăm ideile în <span>povești.</span></h1>
             <p>CINEVRA este o echipă creativă de producție care contopește muzica, imaginea, mișcarea și sunetul în experiențe vizuale distinctive.</p>
         </section>
-        <section class="about-us-team" aria-label="Echipa CINEVRA">
-            <article class="team-profile"><span>01</span><h2>Direcție creativă</h2><p>Conceptul, limbajul vizual și viziunea creativă finală.</p></article>
-            <article class="team-profile"><span>02</span><h2>Producție</h2><p>Planificarea, coordonarea și fiecare detaliu din spatele scenei.</p></article>
-            <article class="team-profile"><span>03</span><h2>Post-producție</h2><p>Editare, culoare, sunet și ultimele detalii care fac un film complet.</p></article>
+        <section class="cinevra-team" aria-label="Echipa CINEVRA">
+            <div class="cinevra-team-instruction"><span></span><span class="desktop-hint">PLASEAZĂ CURSORUL · APASĂ</span><span class="mobile-hint">GLISEAZĂ · APASĂ</span><span></span></div>
+            <div class="team-spotlight" data-team-spotlight>
+                <svg viewBox="0 0 1536 1024" role="img" aria-label="Portretul echipei CINEVRA">
+                    <defs>
+                        <filter id="spotlight-blur-ro" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="24"/>
+                        </filter>
+                        <mask id="spot-adriana-ro" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+                            <rect x="20" y="155" width="230" height="845" rx="45" fill="#fff" filter="url(#spotlight-blur-ro)"/>
+                        </mask>
+                        <mask id="spot-darius-ro" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+                            <rect x="285" y="135" width="290" height="865" rx="45" fill="#fff" filter="url(#spotlight-blur-ro)"/>
+                        </mask>
+                        <mask id="spot-radu-ro" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+                            <rect x="605" y="195" width="325" height="805" rx="45" fill="#fff" filter="url(#spotlight-blur-ro)"/>
+                        </mask>
+                        <mask id="spot-dani-ro" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+                            <rect x="955" y="145" width="285" height="855" rx="45" fill="#fff" filter="url(#spotlight-blur-ro)"/>
+                        </mask>
+                        <mask id="spot-victor-ro" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">
+                            <rect x="1275" y="190" width="240" height="810" rx="45" fill="#fff" filter="url(#spotlight-blur-ro)"/>
+                        </mask>
+                    </defs>
+                    <image class="team-photo-dimmed" href="../assets/team-group.jpg" width="1536" height="1024" preserveAspectRatio="xMidYMid slice"/>
+                    <g class="team-photo-active" data-team-photo="adriana"><image href="../assets/team-group.jpg" width="1536" height="1024" mask="url(#spot-adriana-ro)"/></g>
+                    <g class="team-photo-active" data-team-photo="darius"><image href="../assets/team-group.jpg" width="1536" height="1024" mask="url(#spot-darius-ro)"/></g>
+                    <g class="team-photo-active" data-team-photo="radu"><image href="../assets/team-group.jpg" width="1536" height="1024" mask="url(#spot-radu-ro)"/></g>
+                    <g class="team-photo-active" data-team-photo="dani"><image href="../assets/team-group.jpg" width="1536" height="1024" mask="url(#spot-dani-ro)"/></g>
+                    <g class="team-photo-active" data-team-photo="victor"><image href="../assets/team-group.jpg" width="1536" height="1024" mask="url(#spot-victor-ro)"/></g>
+                </svg>
+                <button class="team-hotspot" type="button" style="left:0%;top:13%;width:17.6%;height:87%" data-person="adriana" aria-label="Vezi profilul Adrianei">
+                    <span class="team-member-label"><strong>Adriana</strong><small>Regizor · Director creativ</small></span>
+                </button>
+                <button class="team-hotspot" type="button" style="left:17.3%;top:10.7%;width:21.5%;height:89.3%" data-person="darius" aria-label="Vezi profilul lui Darius">
+                    <span class="team-member-label"><strong>Darius</strong><small>Producător · Regizor · CEO</small></span>
+                </button>
+                <button class="team-hotspot" type="button" style="left:38.1%;top:17%;width:23.8%;height:83%" data-person="radu" aria-label="Vezi profilul lui Radu">
+                    <span class="team-member-label"><strong>Radu</strong><small>Rol de stabilit</small></span>
+                </button>
+                <button class="team-hotspot" type="button" style="left:60.9%;top:11.7%;width:21.2%;height:88.3%" data-person="dani" aria-label="Vezi profilul lui Dani">
+                    <span class="team-member-label"><strong>Dani</strong><small>Director de imagine</small></span>
+                </button>
+                <button class="team-hotspot" type="button" style="left:81.7%;top:16.6%;width:18.3%;height:83.4%" data-person="victor" aria-label="Vezi profilul lui Victor">
+                    <span class="team-member-label"><strong>Victor</strong><small>Editor · Artist</small></span>
+                </button>
+            </div>
+            <div class="team-selector" aria-label="Alege un membru al echipei">
+                <button type="button" data-person="adriana">Adriana</button>
+                <button type="button" data-person="darius">Darius</button>
+                <button type="button" data-person="radu">Radu</button>
+                <button type="button" data-person="dani">Dani</button>
+                <button type="button" data-person="victor">Victor</button>
+            </div>
         </section>
     </main>
+    <div class="team-dialog" data-team-dialog role="dialog" aria-modal="false" aria-labelledby="team-dialog-name" hidden>
+        <button class="team-dialog-close" type="button" aria-label="Închide profilul" data-team-dialog-close>×</button>
+        <p class="team-dialog-role" data-team-dialog-role></p>
+        <h2 id="team-dialog-name" data-team-dialog-name></h2>
+        <p data-team-dialog-bio></p>
+    </div>
     <button class="floating-hamburger portfolio-floating-menu" type="button" aria-label="Deschide meniul" aria-controls="site-menu" aria-expanded="false" data-portfolio-menu-toggle data-menu-open-label="Deschide meniul" data-menu-close-label="Închide meniul">
         <span></span><span></span><span></span>
     </button>

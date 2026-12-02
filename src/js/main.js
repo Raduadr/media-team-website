@@ -867,4 +867,137 @@ document.addEventListener('DOMContentLoaded', function() {
             item.classList.remove('hover');
         });
     });
+
+    const teamSpotlight = document.querySelector('[data-team-spotlight]');
+    if (teamSpotlight) {
+        const isRomanian = document.documentElement.lang === 'ro';
+        const teamProfiles = {
+            adriana: {
+                role: isRomanian ? 'Regizor · Director creativ' : 'Director · Creative Director',
+                bio: isRomanian
+                    ? 'Adriana conduce viziunea creativă și limbajul vizual al proiectelor CINEVRA, de la concept până la filmul final.'
+                    : 'Adriana leads the creative vision and visual language of CINEVRA projects, from the first concept to the finished film.'
+            },
+            darius: {
+                role: isRomanian ? 'Producător · Regizor · CEO' : 'Producer · Director · CEO',
+                bio: isRomanian
+                    ? 'Darius coordonează producția, direcția artistică și dezvoltarea echipei CINEVRA.'
+                    : 'Darius coordinates production, artistic direction and the growth of the CINEVRA team.'
+            },
+            radu: {
+                role: isRomanian ? 'Rol de stabilit' : 'Role to be defined',
+                bio: isRomanian
+                    ? 'Profilul lui Radu va fi completat cu rolul ales de el în echipă.'
+                    : 'Radu\'s profile will be completed with the role he chooses within the team.'
+            },
+            dani: {
+                role: isRomanian ? 'Director de imagine' : 'Director of Photography',
+                bio: isRomanian
+                    ? 'Dani creează imaginea fiecărui proiect prin compoziție, lumină, culoare și mijloace de filmare.'
+                    : 'Dani shapes every project through composition, light, color and cinematographic technique.'
+            },
+            victor: {
+                role: isRomanian ? 'Editor · Artist' : 'Editor · Artist',
+                bio: isRomanian
+                    ? 'Victor transformă materialele de filmare în ritm, atmosferă și identitate vizuală prin montaj și expresie artistică.'
+                    : 'Victor turns raw footage into rhythm, atmosphere and visual identity through editing and artistic expression.'
+            }
+        };
+
+        const hotspots = [...teamSpotlight.querySelectorAll('[data-person]')];
+        const selectors = [...document.querySelectorAll('.team-selector [data-person]')];
+        const dialog = document.querySelector('[data-team-dialog]');
+        const dialogClose = document.querySelector('[data-team-dialog-close]');
+        const autoSequence = ['adriana', 'darius', 'radu', 'dani', 'victor'];
+        let autoIndex = 0;
+        let autoTimer = null;
+        let touchStopped = false;
+
+        function setActivePerson(personId) {
+            hotspots.forEach(hotspot => hotspot.classList.toggle('is-active', hotspot.dataset.person === personId));
+            document.querySelectorAll('[data-team-photo]').forEach(photo => {
+                photo.classList.toggle('is-active', photo.dataset.teamPhoto === personId);
+            });
+            selectors.forEach(selector => selector.classList.toggle('is-active', selector.dataset.person === personId));
+        }
+
+        function clearActivePerson() {
+            hotspots.forEach(hotspot => hotspot.classList.remove('is-active'));
+            document.querySelectorAll('[data-team-photo]').forEach(photo => photo.classList.remove('is-active'));
+            selectors.forEach(selector => selector.classList.remove('is-active'));
+        }
+
+        function openProfile(personId) {
+            const profile = teamProfiles[personId];
+            if (!profile || !dialog) return;
+            stopAutoSpotlight(false);
+            dialog.querySelector('[data-team-dialog-role]').textContent = profile.role;
+            dialog.querySelector('[data-team-dialog-name]').textContent = personId.charAt(0).toUpperCase() + personId.slice(1);
+            dialog.querySelector('[data-team-dialog-bio]').textContent = profile.bio;
+            dialog.hidden = false;
+        }
+
+        function stopAutoSpotlight(permanent) {
+            if (permanent) touchStopped = true;
+            if (autoTimer) {
+                window.clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function startAutoSpotlight() {
+            if (touchStopped || autoTimer) return;
+            setActivePerson(autoSequence[autoIndex]);
+            autoTimer = window.setInterval(() => {
+                autoIndex = (autoIndex + 1) % autoSequence.length;
+                setActivePerson(autoSequence[autoIndex]);
+            }, 3500);
+        }
+
+        hotspots.forEach(hotspot => {
+            hotspot.addEventListener('mouseenter', () => {
+                stopAutoSpotlight(false);
+                setActivePerson(hotspot.dataset.person);
+            });
+            hotspot.addEventListener('mouseleave', () => {
+                clearActivePerson();
+                startAutoSpotlight();
+            });
+            hotspot.addEventListener('focus', () => setActivePerson(hotspot.dataset.person));
+            hotspot.addEventListener('blur', clearActivePerson);
+            hotspot.addEventListener('click', () => openProfile(hotspot.dataset.person));
+        });
+
+        selectors.forEach(selector => {
+            selector.addEventListener('mouseenter', () => {
+                stopAutoSpotlight(false);
+                setActivePerson(selector.dataset.person);
+            });
+            selector.addEventListener('mouseleave', () => {
+                clearActivePerson();
+                startAutoSpotlight();
+            });
+            selector.addEventListener('focus', () => setActivePerson(selector.dataset.person));
+            selector.addEventListener('blur', clearActivePerson);
+            selector.addEventListener('click', () => openProfile(selector.dataset.person));
+        });
+
+        if (dialogClose) {
+            dialogClose.addEventListener('click', () => {
+                dialog.hidden = true;
+                startAutoSpotlight();
+            });
+        }
+        if (dialog) {
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && !dialog.hidden) {
+                    dialog.hidden = true;
+                    startAutoSpotlight();
+                }
+            });
+        }
+
+        document.addEventListener('touchstart', () => stopAutoSpotlight(true), { passive: true });
+        startAutoSpotlight();
+    }
 });
