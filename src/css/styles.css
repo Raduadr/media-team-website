@@ -2402,7 +2402,7 @@ footer {
 
 .team-member-label {
     position: absolute;
-    top: 11%;
+    top: -10%;
     left: 50%;
     min-width: max-content;
     max-width: 180px;
@@ -2822,4 +2822,30 @@ footer {
         width: 48px;
         height: 48px;
     }
+}
+
+/* CINEVRA palette balance: 60% near-black, 30% burgundy, 10% forest green. */
+body:not(.about-page) {
+    background-color: #080808;
+}
+
+body:not(.about-page) ::selection {
+    background: rgba(var(--forest-green-rgb), 0.38);
+}
+
+body:not(.about-page) :focus-visible {
+    outline-color: var(--forest-green);
+}
+
+body:not(.about-page) .cinevra-team-instruction span:not(.desktop-hint):not(.mobile-hint) {
+    background: rgba(var(--forest-green-rgb), 0.82);
+}
+
+body:not(.about-page) .team-hotspot:focus-visible {
+    outline: 2px solid var(--forest-green);
+    outline-offset: -5px;
+}
+
+body:not(.about-page) .team-member-label small {
+    color: #a8c0b5;
 }
